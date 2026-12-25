@@ -1,160 +1,91 @@
-// Aurora mesh background (different from previous neon orb)
-const bg = document.getElementById('bgAurora');
-const bCtx = bg.getContext('2d');
-let mx = 0.5, my = 0.5, bt = 0;
+// Three.js 3D Studio Background (matched to your previous favorite vibe + smooth parallax)
+const canvas = document.getElementById('bg3d');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
 
-function resizeBg() {
-  bg.width = window.innerWidth;
-  bg.height = window.innerHeight;
-}
-resizeBg();
-window.addEventListener('resize', resizeBg);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.z = 9;
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+
+const keyLight = new THREE.PointLight(0x22d3ee, 36, 30);
+keyLight.position.set(5, 4, 6);
+scene.add(keyLight);
+
+const rimLight = new THREE.PointLight(0xa855f7, 36, 30);
+rimLight.position.set(-5, -3, 5);
+scene.add(rimLight);
+
+const knot = new THREE.Mesh(
+  new THREE.TorusKnotGeometry(1.65, 0.46, 150, 26),
+  new THREE.MeshPhysicalMaterial({
+    color: 0x171f42,
+    metalness: 0.78,
+    roughness: 0.18,
+    clearcoat: 1,
+    clearcoatRoughness: 0.08,
+  })
+);
+knot.position.set(2.8, 0.2, -2);
+scene.add(knot);
+
+const pCount = 240;
+const pPos = new Float32Array(pCount * 3);
+for (let i = 0; i < pCount * 3; i++) pPos[i] = (Math.random() - 0.5) * 24;
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const particles = new THREE.Points(
+  pGeo,
+  new THREE.PointsMaterial({ color: 0x7dd3fc, size: 0.05, transparent: true, opacity: 0.6 })
+);
+scene.add(particles);
+
+let mx = 0, my = 0;
 window.addEventListener('pointermove', (e) => {
-  mx = e.clientX / window.innerWidth;
-  my = e.clientY / window.innerHeight;
+  mx = (e.clientX / window.innerWidth - 0.5) * 2;
+  my = (e.clientY / window.innerHeight - 0.5) * 2;
 });
 
-function drawAurora() {
-  bt += 0.008;
-  bCtx.clearRect(0, 0, bg.width, bg.height);
-  for (let i = 0; i < 3; i++) {
-    const cx = bg.width * (0.25 + i * 0.25 + (mx - 0.5) * 0.14);
-    const cy = bg.height * (0.35 + Math.sin(bt + i * 2) * 0.14 + (my - 0.5) * 0.12);
-    const r = Math.max(bg.width, bg.height) * 0.42;
-    const g = bCtx.createRadialGradient(cx, cy, 20, cx, cy, r);
-    const colors = [
-      ['rgba(56,189,248,0.16)', 'rgba(167,139,250,0.06)'],
-      ['rgba(244,114,182,0.15)', 'rgba(56,189,248,0.04)'],
-      ['rgba(167,139,250,0.14)', 'rgba(7,9,18,0)'],
-    ][i];
-    g.addColorStop(0, colors[0]);
-    g.addColorStop(0.55, colors[1]);
-    g.addColorStop(1, 'rgba(7,9,18,0)');
-    bCtx.fillStyle = g;
-    bCtx.fillRect(0, 0, bg.width, bg.height);
-  }
-  requestAnimationFrame(drawAurora);
+const clock = new THREE.Clock();
+function animate() {
+  const t = clock.getElapsedTime();
+  knot.rotation.x = t * 0.2 + my * 0.25;
+  knot.rotation.y = t * 0.28 + mx * 0.35;
+  knot.position.y = Math.sin(t * 0.85) * 0.25;
+  particles.rotation.y = t * 0.025;
+  camera.position.x += (mx * 0.5 - camera.position.x) * 0.04;
+  camera.position.y += (-my * 0.35 - camera.position.y) * 0.04;
+  camera.lookAt(0, 0, 0);
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
 }
-drawAurora();
+animate();
 
-// Pointer tilt on every 3D stage
-document.querySelectorAll('.stage-3d').forEach((box) => {
-  const depth = Number(box.dataset.depth || 10);
-  box.addEventListener('pointermove', (e) => {
-    const r = box.getBoundingClientRect();
-    const rx = ((e.clientY - r.top) / r.height - 0.5) * -depth;
-    const ry = ((e.clientX - r.left) / r.width - 0.5) * depth;
-    box.style.transform = `perspective(900px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// 3D Tilt on every section frame & project card
+document.querySelectorAll('.tilt-card').forEach((el) => {
+  const maxTilt = Number(el.dataset.tilt || 10);
+  el.addEventListener('pointermove', (e) => {
+    const r = el.getBoundingClientRect();
+    const rx = ((e.clientY - r.top) / r.height - 0.5) * -maxTilt;
+    const ry = ((e.clientX - r.left) / r.width - 0.5) * maxTilt;
+    el.style.transform = `perspective(950px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) translateY(-4px)`;
   });
-  box.addEventListener('pointerleave', () => { box.style.transform = ''; });
+  el.addEventListener('pointerleave', () => { el.style.transform = ''; });
 });
 
-// Dedicated 3D shaded scene per section & project
-function projectIso(x, y, z, cx, cy, scale) {
-  const isoX = (x - z) * 0.866;
-  const isoY = (x + z) * 0.5 - y;
-  return [cx + isoX * scale, cy + isoY * scale];
-}
-
-function drawBox3D(ctx, cx, cy, w, h, d, topColor, leftColor, rightColor) {
-  const pts = [
-    projectIso(-w, -h, -d, cx, cy, 1),
-    projectIso(w, -h, -d, cx, cy, 1),
-    projectIso(w, -h, d, cx, cy, 1),
-    projectIso(-w, -h, d, cx, cy, 1),
-    projectIso(-w, h, -d, cx, cy, 1),
-    projectIso(w, h, -d, cx, cy, 1),
-    projectIso(w, h, d, cx, cy, 1),
-    projectIso(-w, h, d, cx, cy, 1),
-  ];
-  const poly = (idx, fill) => {
-    ctx.beginPath();
-    idx.forEach((k, i) => (i ? ctx.lineTo(pts[k][0], pts[k][1]) : ctx.moveTo(pts[k][0], pts[k][1])));
-    ctx.closePath();
-    ctx.fillStyle = fill;
-    ctx.fill();
-  };
-  poly([3, 2, 6, 7], leftColor);
-  poly([2, 1, 5, 6], rightColor);
-  poly([0, 1, 2, 3], topColor);
-}
-
-document.querySelectorAll('.scene-3d').forEach((canvas, idx) => {
-  const ctx = canvas.getContext('2d');
-  const mode = canvas.dataset.mode;
-  let t = idx * 1.4;
-
-  function render() {
-    t += 0.02;
-    const w = canvas.width, h = canvas.height;
-    ctx.clearRect(0, 0, w, h);
-
-    const bgGrad = ctx.createLinearGradient(0, 0, w, h);
-    bgGrad.addColorStop(0, '#0d152b');
-    bgGrad.addColorStop(1, '#1a1030');
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, w, h);
-
-    const cx = w / 2, cy = h / 2 + 12;
-
-    if (mode === 'hero') {
-      const bob = Math.sin(t * 1.5) * 14;
-      drawBox3D(ctx, cx, cy + bob, 68, 22, 68, '#7dd3fc', '#0284c7', '#0369a1');
-      drawBox3D(ctx, cx, cy - 34 + bob * 1.2, 42, 18, 42, '#f9a8d4', '#db2777', '#9d174d');
-      drawBox3D(ctx, cx, cy - 72 + bob * 1.4, 22, 14, 22, '#ddd6fe', '#7c3aed', '#5b21b6');
-    } else if (mode === 'about') {
-      [-48, 0, 48].forEach((ox, i) => {
-        const lift = Math.sin(t * 1.4 + i) * 10;
-        drawBox3D(ctx, cx + ox, cy + lift - i * 10, 26, 26 + i * 8, 26, '#38bdf8', '#1e3a8a', '#0f172a');
-      });
-    } else if (mode === 'skills') {
-      for (let i = 0; i < 6; i++) {
-        const ang = t + (i * Math.PI) / 3;
-        const x = cx + Math.cos(ang) * (w * 0.25);
-        const y = cy + Math.sin(ang) * (h * 0.16);
-        const r = 14 + Math.cos(ang) * 5;
-        const g = ctx.createRadialGradient(x - 4, y - 4, 2, x, y, r);
-        g.addColorStop(0, '#fff');
-        g.addColorStop(0.4, i % 2 ? '#f472b6' : '#38bdf8');
-        g.addColorStop(1, '#1e1b4b');
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    } else if (mode === 'fraud') {
-      [24, 48, 32, 66, 54].forEach((bar, i) => {
-        const bounce = bar + Math.sin(t * 2 + i) * 8;
-        drawBox3D(ctx, 75 + i * 56, cy + 36 - bounce * 0.4, 16, bounce * 0.5, 16, '#fda4af', '#e11d48', '#881337');
-      });
-    } else if (mode === 'bugblitz') {
-      drawBox3D(ctx, cx, cy + Math.sin(t) * 6, 54, 42, 54, '#67e8f9', '#0891b2', '#164e63');
-    } else if (mode === 'focusgrid') {
-      for (let gx = -1; gx <= 1; gx++) {
-        for (let gz = -1; gz <= 1; gz++) {
-          const lift = Math.sin(t * 2 + gx + gz) * 12;
-          drawBox3D(ctx, cx + gx * 48, cy + gz * 22 + lift, 18, 12, 18, '#c4b5fd', '#7c3aed', '#4c1d95');
-        }
-      }
-    } else {
-      for (let r = 1; r <= 4; r++) {
-        ctx.strokeStyle = `rgba(56, 189, 248, ${0.85 - r * 0.16})`;
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.ellipse(cx, cy - 10, r * 38 + Math.sin(t * 2) * 5, r * 14, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-    }
-    requestAnimationFrame(render);
-  }
-  render();
-});
-
-// Modal & Form
+// Project Modal & Form
 const modal = document.getElementById('modal');
-document.querySelectorAll('.open-btn').forEach((btn) => {
+document.querySelectorAll('.inspect').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const card = btn.closest('.proj-card');
+    const card = btn.closest('.card');
     document.getElementById('mTitle').textContent = card.dataset.title;
     document.getElementById('mInfo').textContent = card.dataset.info;
     modal.classList.add('open');
@@ -165,7 +96,7 @@ modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList
 
 document.getElementById('contactForm').addEventListener('submit', (e) => {
   e.preventDefault();
-  const n = document.getElementById('cname').value.trim();
-  document.getElementById('cstatus').textContent = `Thanks ${n}! Note saved locally.`;
+  const name = document.getElementById('cname').value.trim();
+  document.getElementById('cstatus').textContent = `Thanks ${name}! Message received.`;
   e.target.reset();
 });
