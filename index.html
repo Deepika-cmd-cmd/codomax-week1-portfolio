@@ -3,20 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deepika S | CSE Portfolio</title>
+  <title>Deepika S | 3D Portfolio</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg-glow bg-glow-1"></div>
-  <div class="bg-glow bg-glow-2"></div>
-
-  <header class="navbar">
-    <a href="#home" class="brand">DS<span>.</span>UI</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">☰</button>
-    <nav class="nav-links" id="navLinks">
+  <header class="topbar">
+    <a class="logo" href="#home">DS<span>/</span>3D</a>
+    <nav class="nav">
       <a href="#home">Home</a>
       <a href="#about">About</a>
-      <a href="#education">Education</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
@@ -24,154 +19,131 @@
   </header>
 
   <main>
-    <section id="home" class="hero">
-      <div class="hero-copy">
-        <p class="pill">Codomax Digital Solutions • Week 1</p>
-        <h1>Crafting <span>3D &amp; UI/UX</span> Web Experiences.</h1>
-        <p class="lead">
-          I’m <strong>Deepika S</strong>, a Computer Science &amp; Engineering student building
-          responsive interfaces, full-stack tools, and clean interactive systems.
+    <!-- HOME: Sculpted 3D stage -->
+    <section id="home" class="band band-hero">
+      <div class="hero-text">
+        <p class="kicker">Codomax Digital Solutions • Module 01</p>
+        <h1>Editorial UI meets <span>living 3D scenes</span>.</h1>
+        <p class="copy">
+          I’m Deepika S—CSE student at Peri Institute of Technology crafting
+          tactile web interfaces, FastAPI tools, and visual systems.
         </p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn primary">Explore Projects</a>
-          <a href="#contact" class="btn ghost">Contact Me</a>
+        <div class="actions">
+          <a href="#projects" class="btn-solid">View Work</a>
+          <a href="#contact" class="btn-line">Get in Touch</a>
         </div>
       </div>
-
-      <div class="tilt-card hero-card" data-tilt>
-        <div class="card-shine"></div>
-        <div class="card-tag">LIVE PROFILE</div>
-        <h2>Deepika S</h2>
-        <p class="muted">B.E. CSE • Peri Institute of Technology</p>
-        <div class="stats">
-          <div>
-            <strong>5+</strong>
-            <span>Builds</span>
-          </div>
-          <div>
-            <strong>3D UI</strong>
-            <span>Motion</span>
-          </div>
-          <div>
-            <strong>100%</strong>
-            <span>Responsive</span>
-          </div>
-        </div>
+      <div class="stage-wrap">
+        <canvas id="heroCanvas" width="520" height="440" aria-label="3D hero sculpture"></canvas>
       </div>
     </section>
 
-    <section id="about" class="section">
-      <h2 class="section-title">About Me</h2>
-      <div class="glass-panel tilt-card" data-tilt>
-        <div class="card-shine"></div>
-        <p>
-          Focused on turning dense engineering workflows into crisp, tactile web experiences.
-          I combine structured frontend architecture with interactive motion, accessibility,
-          and practical problem-solving.
+    <!-- ABOUT: Narrative + bespoke isometric scene -->
+    <section id="about" class="band band-split">
+      <div class="scene-box" data-parallax="0.04">
+        <svg viewBox="0 0 420 300" class="art-svg" role="img" aria-label="3D isometric workspace art">
+          <defs>
+            <linearGradient id="gTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff9e64" />
+              <stop offset="100%" stop-color="#ff5e7e" />
+            </linearGradient>
+            <linearGradient id="gSide" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2b2f55" />
+              <stop offset="100%" stop-color="#14172b" />
+            </linearGradient>
+          </defs>
+          <polygon points="210,48 355,130 210,212 65,130" fill="#1b203b" stroke="#3c4578" />
+          <polygon points="210,92 295,140 210,188 125,140" fill="url(#gTop)" opacity="0.92" />
+          <polygon points="125,140 210,188 210,245 125,197" fill="url(#gSide)" />
+          <polygon points="295,140 210,188 210,245 295,197" fill="#0e1122" />
+          <circle cx="210" cy="72" r="22" fill="#00e5ff" opacity="0.25" />
+        </svg>
+      </div>
+      <div class="band-copy">
+        <span class="tag">01 / About Me</span>
+        <h2>Built for clarity, motion, and real engineering.</h2>
+        <p class="copy">
+          From IEEE research documentation to full-stack Python apps on Render, I care
+          about how software feels on the very first scroll—not just how it compiles.
         </p>
+        <p class="muted-note">Education: B.E. CSE, Peri Institute of Technology (Chennai)</p>
       </div>
     </section>
 
-    <section id="education" class="section">
-      <h2 class="section-title">Education</h2>
-      <div class="grid-2">
-        <article class="glass-panel tilt-card" data-tilt>
-          <div class="card-shine"></div>
-          <span class="badge">Autonomous • Chennai</span>
-          <h3>Peri Institute of Technology</h3>
-          <p class="muted">B.E. in Computer Science and Engineering</p>
-          <p>Core focus: Data Structures, DBMS, Computer Networks, Cryptography &amp; Web UI.</p>
-        </article>
-        <article class="glass-panel tilt-card" data-tilt>
-          <div class="card-shine"></div>
-          <span class="badge">Internship Track</span>
-          <h3>Codomax Digital Solutions</h3>
-          <p class="muted">Module 01 — Personal Portfolio Website</p>
-          <p>Designed with 3D depth cards, adaptive grids, and zero-bloat vanilla JS.</p>
-        </article>
+    <!-- SKILLS: 3D orbital canvas + topic chips -->
+    <section id="skills" class="band band-skills">
+      <div class="band-head">
+        <span class="tag">02 / Skills</span>
+        <h2>Interactive Stack Constellation</h2>
+      </div>
+      <div class="skills-layout">
+        <canvas id="skillsCanvas" width="380" height="320" aria-label="3D skills orbit"></canvas>
+        <ul class="skill-list" id="skillList">
+          <li data-orbit="0"><strong>Frontend &amp; Motion</strong><span>HTML5, CSS3, Canvas, JS</span></li>
+          <li data-orbit="1"><strong>Backend &amp; APIs</strong><span>Python, FastAPI, REST</span></li>
+          <li data-orbit="2"><strong>Data &amp; Apps</strong><span>Streamlit, Flet, Pandas, Plotly</span></li>
+          <li data-orbit="3"><strong>Workflow</strong><span>Git, GitHub, Render, Linux</span></li>
+        </ul>
       </div>
     </section>
 
-    <section id="skills" class="section">
-      <h2 class="section-title">Technical Skills</h2>
-      <div class="chip-grid">
-        <div class="chip tilt-card" data-tilt>HTML5 &amp; Semantic UI</div>
-        <div class="chip tilt-card" data-tilt>CSS3, Glass &amp; 3D Transform</div>
-        <div class="chip tilt-card" data-tilt>JavaScript (ES6+)</div>
-        <div class="chip tilt-card" data-tilt>Python &amp; FastAPI</div>
-        <div class="chip tilt-card" data-tilt>Streamlit &amp; Flet</div>
-        <div class="chip tilt-card" data-tilt>Git &amp; GitHub</div>
+    <!-- PROJECTS: Distinct 3D mini-stages -->
+    <section id="projects" class="band">
+      <div class="band-head">
+        <span class="tag">03 / Projects</span>
+        <h2>Selected Builds</h2>
       </div>
-    </section>
-
-    <section id="projects" class="section">
-      <div class="section-head">
-        <h2 class="section-title">Projects</h2>
-        <div class="filters">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="web">Web / UI</button>
-          <button class="filter-btn" data-filter="ai">Systems</button>
-        </div>
-      </div>
-
-      <div class="grid-3">
-        <article class="project-card tilt-card" data-category="ai" data-tilt
-          data-title="Fraud Detection System"
-          data-desc="Financial transaction risk analysis workflow with structured reporting and clean visual summaries.">
-          <div class="card-shine"></div>
-          <span class="tag">FinTech / ML</span>
-          <h3>Fraud Detection System</h3>
-          <p>Transaction anomaly analysis and IEEE-formatted documentation.</p>
-          <button class="link-btn open-modal">View Details →</button>
+      <div class="project-stack">
+        <article class="proj-row" data-title="Fraud Detection System" data-detail="Risk scoring pipeline with structured IEEE reporting and anomaly flags.">
+          <canvas class="proj-canvas" data-scene="nodes" width="260" height="170"></canvas>
+          <div>
+            <h3>Fraud Detection System</h3>
+            <p>Transaction anomaly analysis and clear audit summaries.</p>
+          </div>
+          <button class="pill-btn open-drawer">Inspect</button>
         </article>
 
-        <article class="project-card tilt-card" data-category="web" data-tilt
-          data-title="BugBlitz"
-          data-desc="Code analysis web platform pairing a FastAPI backend with an interactive frontend.">
-          <div class="card-shine"></div>
-          <span class="tag">Full-Stack</span>
-          <h3>BugBlitz</h3>
-          <p>FastAPI + interactive UI for rapid code inspection.</p>
-          <button class="link-btn open-modal">View Details →</button>
+        <article class="proj-row" data-title="BugBlitz" data-detail="FastAPI inspection backend paired with an interactive code-review interface.">
+          <canvas class="proj-canvas" data-scene="cube" width="260" height="170"></canvas>
+          <div>
+            <h3>BugBlitz</h3>
+            <p>Full-stack code analysis workflow built for fast debugging.</p>
+          </div>
+          <button class="pill-btn open-drawer">Inspect</button>
         </article>
 
-        <article class="project-card tilt-card" data-category="web" data-tilt
-          data-title="FocusGrid"
-          data-desc="Productivity &amp; analytics dashboard built with Python, Pandas, and Plotly.">
-          <div class="card-shine"></div>
-          <span class="tag">Analytics UI</span>
-          <h3>FocusGrid</h3>
-          <p>Visual telemetry and session tracking with clean charts.</p>
-          <button class="link-btn open-modal">View Details →</button>
+        <article class="proj-row" data-title="FocusGrid" data-detail="Session telemetry and visual pacing charts using Pandas and Plotly.">
+          <canvas class="proj-canvas" data-scene="wave" width="260" height="170"></canvas>
+          <div>
+            <h3>FocusGrid</h3>
+            <p>Productivity &amp; analytics dashboard with live charts.</p>
+          </div>
+          <button class="pill-btn open-drawer">Inspect</button>
         </article>
       </div>
     </section>
 
-    <section id="contact" class="section">
-      <h2 class="section-title">Contact</h2>
-      <form class="glass-panel contact-form" id="contactForm">
-        <div class="form-row">
-          <input type="text" id="name" placeholder="Your Name" required />
-          <input type="email" id="email" placeholder="Your Email" required />
-        </div>
-        <textarea id="message" rows="4" placeholder="Tell me about your project or opportunity..." required></textarea>
-        <button type="submit" class="btn primary">Send Message</button>
-        <p class="form-status" id="formStatus" aria-live="polite"></p>
+    <!-- CONTACT -->
+    <section id="contact" class="band band-contact">
+      <span class="tag">04 / Contact</span>
+      <h2>Let’s build something sharp.</h2>
+      <form id="contactForm" class="contact-box">
+        <input type="text" id="senderName" placeholder="Your name" required />
+        <input type="email" id="senderEmail" placeholder="Your email" required />
+        <textarea id="senderMsg" rows="3" placeholder="Project or internship note..." required></textarea>
+        <button type="submit" class="btn-solid">Send Note</button>
+        <p id="contactStatus" class="status"></p>
       </form>
     </section>
   </main>
 
-  <div class="modal" id="projectModal" aria-hidden="true">
-    <div class="modal-box">
-      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
-      <h3 id="modalTitle"></h3>
-      <p id="modalDesc"></p>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-card">
+      <button id="closeDrawer" class="close-btn">✕</button>
+      <h3 id="drawerTitle"></h3>
+      <p id="drawerDetail"></p>
     </div>
-  </div>
-
-  <footer class="footer">
-    <p>Built by Deepika S • GitHub: Deepika-cmd-cmd</p>
-  </footer>
+  </aside>
 
   <script src="script.js"></script>
 </body>
