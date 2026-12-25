@@ -3,148 +3,189 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deepika S | 3D Portfolio</title>
+  <title>Deepika S — Creative 3D Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <a class="logo" href="#home">DS<span>/</span>3D</a>
+  <!-- Full-viewport 3D WebGL Studio Background -->
+  <canvas id="bg3d"></canvas>
+
+  <header class="nav-shell">
+    <a class="brand" href="#home">DEEPIKA<span>.3D</span></a>
     <nav class="nav">
       <a href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
+      <a href="#projects">Work</a>
+      <a href="#contact" class="nav-cta">Let’s Talk</a>
     </nav>
   </header>
 
   <main>
-    <!-- HOME: Sculpted 3D stage -->
-    <section id="home" class="band band-hero">
-      <div class="hero-text">
-        <p class="kicker">Codomax Digital Solutions • Module 01</p>
-        <h1>Editorial UI meets <span>living 3D scenes</span>.</h1>
-        <p class="copy">
-          I’m Deepika S—CSE student at Peri Institute of Technology crafting
-          tactile web interfaces, FastAPI tools, and visual systems.
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-left">
+        <div class="eyebrow">Codomax Digital Solutions • Module 01</div>
+        <h1>Designing <span>Dimensional</span> Web Products.</h1>
+        <p class="lead">
+          I’m <strong>Deepika S</strong>, a B.E. CSE student at Peri Institute of Technology, Chennai.
+          I blend full-stack Python engineering with tactile 3D UI/UX and motion design.
         </p>
-        <div class="actions">
-          <a href="#projects" class="btn-solid">View Work</a>
-          <a href="#contact" class="btn-line">Get in Touch</a>
+        <div class="cta-row">
+          <a href="#projects" class="btn-primary">Explore Selected Work</a>
+          <a href="#about" class="btn-glass">About My Craft</a>
+        </div>
+        <div class="metrics">
+          <div><strong>3+</strong><span>Deployed Apps</span></div>
+          <div><strong>IEEE</strong><span>Research Author</span></div>
+          <div><strong>100%</strong><span>Responsive UI</span></div>
         </div>
       </div>
-      <div class="stage-wrap">
-        <canvas id="heroCanvas" width="520" height="440" aria-label="3D hero sculpture"></canvas>
+
+      <div class="hero-right">
+        <div class="art-frame">
+          <img src="assets/hero-3d.png" alt="3D Hero Sculpture" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+          <div class="fallback-3d"><span>3D</span><small>Drop assets/hero-3d.png here</small></div>
+        </div>
       </div>
     </section>
 
-    <!-- ABOUT: Narrative + bespoke isometric scene -->
-    <section id="about" class="band band-split">
-      <div class="scene-box" data-parallax="0.04">
-        <svg viewBox="0 0 420 300" class="art-svg" role="img" aria-label="3D isometric workspace art">
-          <defs>
-            <linearGradient id="gTop" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#ff9e64" />
-              <stop offset="100%" stop-color="#ff5e7e" />
-            </linearGradient>
-            <linearGradient id="gSide" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#2b2f55" />
-              <stop offset="100%" stop-color="#14172b" />
-            </linearGradient>
-          </defs>
-          <polygon points="210,48 355,130 210,212 65,130" fill="#1b203b" stroke="#3c4578" />
-          <polygon points="210,92 295,140 210,188 125,140" fill="url(#gTop)" opacity="0.92" />
-          <polygon points="125,140 210,188 210,245 125,197" fill="url(#gSide)" />
-          <polygon points="295,140 210,188 210,245 295,197" fill="#0e1122" />
-          <circle cx="210" cy="72" r="22" fill="#00e5ff" opacity="0.25" />
-        </svg>
+    <!-- ABOUT -->
+    <section id="about" class="section split">
+      <div class="art-card glass-3d">
+        <img src="assets/about-3d.png" alt="3D Workspace Render" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+        <div class="fallback-3d alt"><span>CSE</span><small>assets/about-3d.png</small></div>
       </div>
-      <div class="band-copy">
-        <span class="tag">01 / About Me</span>
-        <h2>Built for clarity, motion, and real engineering.</h2>
-        <p class="copy">
-          From IEEE research documentation to full-stack Python apps on Render, I care
-          about how software feels on the very first scroll—not just how it compiles.
+      <div class="copy-block">
+        <span class="sec-label">01 — About Me</span>
+        <h2>Code that performs. Interfaces that command attention.</h2>
+        <p>
+          Whether architecting FastAPI backends, building Streamlit/Flet dashboards, or authoring
+          IEEE-formatted research papers, I focus on visual hierarchy, speed, and unmistakable polish.
         </p>
-        <p class="muted-note">Education: B.E. CSE, Peri Institute of Technology (Chennai)</p>
-      </div>
-    </section>
-
-    <!-- SKILLS: 3D orbital canvas + topic chips -->
-    <section id="skills" class="band band-skills">
-      <div class="band-head">
-        <span class="tag">02 / Skills</span>
-        <h2>Interactive Stack Constellation</h2>
-      </div>
-      <div class="skills-layout">
-        <canvas id="skillsCanvas" width="380" height="320" aria-label="3D skills orbit"></canvas>
-        <ul class="skill-list" id="skillList">
-          <li data-orbit="0"><strong>Frontend &amp; Motion</strong><span>HTML5, CSS3, Canvas, JS</span></li>
-          <li data-orbit="1"><strong>Backend &amp; APIs</strong><span>Python, FastAPI, REST</span></li>
-          <li data-orbit="2"><strong>Data &amp; Apps</strong><span>Streamlit, Flet, Pandas, Plotly</span></li>
-          <li data-orbit="3"><strong>Workflow</strong><span>Git, GitHub, Render, Linux</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- PROJECTS: Distinct 3D mini-stages -->
-    <section id="projects" class="band">
-      <div class="band-head">
-        <span class="tag">03 / Projects</span>
-        <h2>Selected Builds</h2>
-      </div>
-      <div class="project-stack">
-        <article class="proj-row" data-title="Fraud Detection System" data-detail="Risk scoring pipeline with structured IEEE reporting and anomaly flags.">
-          <canvas class="proj-canvas" data-scene="nodes" width="260" height="170"></canvas>
+        <div class="edu-strip">
           <div>
+            <strong>Peri Institute of Technology (Autonomous)</strong>
+            <span>B.E. Computer Science &amp; Engineering • Chennai</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <div class="sec-head">
+        <span class="sec-label">02 — Capabilities</span>
+        <h2>Technical &amp; Creative Stack</h2>
+      </div>
+      <div class="bento-grid">
+        <article class="bento-card glass-3d span-2">
+          <div class="bento-icon">◈</div>
+          <h3>Frontend, Motion &amp; 3D UI</h3>
+          <p>Semantic HTML5, Modern CSS3, Glassmorphism, Responsive Grids, JavaScript (ES6+), Three.js / WebGL scenes.</p>
+        </article>
+        <article class="bento-card glass-3d">
+          <div class="bento-icon">⚡</div>
+          <h3>Backend &amp; APIs</h3>
+          <p>Python 3.11, FastAPI, REST Architecture, Render deployments.</p>
+        </article>
+        <article class="bento-card glass-3d">
+          <div class="bento-icon">◉</div>
+          <h3>Apps &amp; Analytics</h3>
+          <p>Streamlit, Flet, Pandas, Plotly interactive dashboards.</p>
+        </article>
+        <article class="bento-card glass-3d span-2">
+          <div class="bento-icon">⌘</div>
+          <h3>Core CS &amp; Tooling</h3>
+          <p>Data Structures &amp; Algorithms, DBMS, ER Modeling, Computer Networks, Cryptography (AES/DES), Git &amp; GitHub.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <div class="sec-head">
+        <span class="sec-label">03 — Selected Work</span>
+        <h2>Engineered Projects</h2>
+      </div>
+      <div class="proj-grid">
+        <article class="proj-card glass-3d">
+          <div class="proj-visual">
+            <img src="assets/fraud-3d.png" alt="Fraud Detection 3D" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            <div class="fallback-3d mini c1"><span>ML</span></div>
+          </div>
+          <div class="proj-body">
+            <span class="chip">FinTech • IEEE Paper</span>
             <h3>Fraud Detection System</h3>
-            <p>Transaction anomaly analysis and clear audit summaries.</p>
+            <p>Financial transaction risk analysis system with structured IEEE conference documentation.</p>
+            <button class="text-btn" data-title="Fraud Detection System" data-info="Built with B.Ashmathi, A.Dhanushree, and A.Harshini. Covers anomaly patterns, transaction scoring, and IEEE-standard reporting.">Inspect Case →</button>
           </div>
-          <button class="pill-btn open-drawer">Inspect</button>
         </article>
 
-        <article class="proj-row" data-title="BugBlitz" data-detail="FastAPI inspection backend paired with an interactive code-review interface.">
-          <canvas class="proj-canvas" data-scene="cube" width="260" height="170"></canvas>
-          <div>
+        <article class="proj-card glass-3d">
+          <div class="proj-visual">
+            <img src="assets/bugblitz-3d.png" alt="BugBlitz 3D" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            <div class="fallback-3d mini c2"><span>API</span></div>
+          </div>
+          <div class="proj-body">
+            <span class="chip">Full-Stack • Render</span>
             <h3>BugBlitz</h3>
-            <p>Full-stack code analysis workflow built for fast debugging.</p>
+            <p>Code analysis web platform pairing a FastAPI backend with an interactive Streamlit interface.</p>
+            <button class="text-btn" data-title="BugBlitz" data-info="Automated code inspection tool designed for fast issue triage, deployed continuously via GitHub and Render.">Inspect Case →</button>
           </div>
-          <button class="pill-btn open-drawer">Inspect</button>
         </article>
 
-        <article class="proj-row" data-title="FocusGrid" data-detail="Session telemetry and visual pacing charts using Pandas and Plotly.">
-          <canvas class="proj-canvas" data-scene="wave" width="260" height="170"></canvas>
-          <div>
-            <h3>FocusGrid</h3>
-            <p>Productivity &amp; analytics dashboard with live charts.</p>
+        <article class="proj-card glass-3d">
+          <div class="proj-visual">
+            <img src="assets/focusgrid-3d.png" alt="FocusGrid 3D" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            <div class="fallback-3d mini c3"><span>UI</span></div>
           </div>
-          <button class="pill-btn open-drawer">Inspect</button>
+          <div class="proj-body">
+            <span class="chip">Analytics • Python</span>
+            <h3>FocusGrid</h3>
+            <p>Productivity &amp; focus tracking suite crafted with Flet, Streamlit, Pandas, and Plotly.</p>
+            <button class="text-btn" data-title="FocusGrid" data-info="Combines cross-platform UI with visual session analytics, hosted live on Render.">Inspect Case →</button>
+          </div>
         </article>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="band band-contact">
-      <span class="tag">04 / Contact</span>
-      <h2>Let’s build something sharp.</h2>
-      <form id="contactForm" class="contact-box">
-        <input type="text" id="senderName" placeholder="Your name" required />
-        <input type="email" id="senderEmail" placeholder="Your email" required />
-        <textarea id="senderMsg" rows="3" placeholder="Project or internship note..." required></textarea>
-        <button type="submit" class="btn-solid">Send Note</button>
-        <p id="contactStatus" class="status"></p>
-      </form>
+    <section id="contact" class="section contact-sec">
+      <div class="contact-card glass-3d">
+        <span class="sec-label">04 — Get in Touch</span>
+        <h2>Let’s create something unforgettable.</h2>
+        <p class="lead">Open for UI/UX collaborations, full-stack Python projects, and engineering internships.</p>
+        <form id="contactForm" class="c-form">
+          <div class="row-2">
+            <input type="text" id="cname" placeholder="Your Name" required />
+            <input type="email" id="cemail" placeholder="Your Email" required />
+          </div>
+          <textarea id="cmsg" rows="3" placeholder="Share your idea or opportunity..." required></textarea>
+          <button type="submit" class="btn-primary">Send Message</button>
+          <p id="cstatus" class="c-status"></p>
+        </form>
+      </div>
     </section>
   </main>
 
-  <aside class="drawer" id="drawer" aria-hidden="true">
-    <div class="drawer-card">
-      <button id="closeDrawer" class="close-btn">✕</button>
-      <h3 id="drawerTitle"></h3>
-      <p id="drawerDetail"></p>
-    </div>
-  </aside>
+  <footer class="footer">
+    <p>© 2026 Deepika S • GitHub: <strong>Deepika-cmd-cmd</strong> • Codomax Week 1</p>
+  </footer>
 
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-inner glass-3d">
+      <button id="mClose" class="m-close">✕</button>
+      <h3 id="mTitle"></h3>
+      <p id="mInfo"></p>
+    </div>
+  </div>
+
+  <!-- Three.js CDN for Real 3D Studio Lighting & Geometry -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
