@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deepika S — 3D Personal Portfolio</title>
+  <title>Deepika S — 3D Studio Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- 3D WebGL Studio Background -->
   <canvas id="bg3d" aria-hidden="true"></canvas>
 
   <header class="topbar">
@@ -25,93 +24,113 @@
 
   <main>
     <!-- HOME -->
-    <section id="home" class="page-band hero">
+    <section id="home" class="band hero">
       <div class="copy">
-        <span class="tag">Codomax Week 1 • 3D Portfolio</span>
-        <h1>Creative <span>3D UI</span> &amp; Full-Stack Engineer.</h1>
+        <span class="tag">Codomax Digital Solutions • Module 1</span>
+        <h1>3D Renders, <span>Zero Flat Cards</span>.</h1>
         <p class="lead">
-          I’m <strong>Deepika S</strong> (B.E. CSE, Peri Institute of Technology). Crafting bold
-          3D-styled web experiences, FastAPI backends, and interactive dashboards.
+          I’m <strong>Deepika S</strong> (B.E. CSE, Peri Institute of Technology). Built around
+          your 3D studio renders with layered depth, rim light, and WebGL motion.
         </p>
         <div class="actions">
-          <a href="#projects" class="btn-primary">View Projects</a>
-          <a href="#contact" class="btn-outline">Hire / Connect</a>
+          <a href="#projects" class="btn-main">View 3D Projects</a>
+          <a href="#contact" class="btn-sub">Connect</a>
         </div>
       </div>
 
-      <div class="frame-3d tilt-card" data-tilt="12">
-        <img src="assets/hero-3d.png" alt="3D Hero Character Render" />
-        <div class="frame-badge">01 / HERO 3D</div>
+      <div class="rig-3d" data-rig="16">
+        <div class="rig-glow"></div>
+        <div class="rig-ring"></div>
+        <img src="assets/hero-3d.png" alt="3D Hero Character Render" class="rig-img" />
+        <div class="rig-hud">
+          <span>HOME • 3D RIG</span>
+          <strong>DEPTH 1.0</strong>
+        </div>
       </div>
     </section>
 
     <!-- ABOUT -->
-    <section id="about" class="page-band split">
-      <div class="frame-3d tilt-card" data-tilt="10">
-        <img src="assets/about-3d.png" alt="3D Creator Workspace Render" />
-        <div class="frame-badge">02 / ABOUT 3D</div>
+    <section id="about" class="band split">
+      <div class="rig-3d" data-rig="14">
+        <div class="rig-glow"></div>
+        <div class="rig-ring"></div>
+        <img src="assets/about-3d.png" alt="3D Creator Workspace Render" class="rig-img" />
+        <div class="rig-hud">
+          <span>ABOUT • WORKSPACE</span>
+          <strong>CSE • IEEE</strong>
+        </div>
       </div>
       <div class="copy">
-        <span class="tag">About Me</span>
-        <h2>Code precision meets studio aesthetics.</h2>
+        <span class="tag">01 / About</span>
+        <h2>Full-stack craft with studio polish.</h2>
         <p class="lead">
-          Experienced in Python 3.11, FastAPI, Streamlit, Flet, and IEEE research documentation—focused
-          on speed, clarity, and memorable visual hierarchy.
+          Python 3.11, FastAPI, Streamlit, Flet, Pandas, Plotly, and structured IEEE research
+          documentation—shipped with tactile motion.
         </p>
       </div>
     </section>
 
     <!-- SKILLS -->
-    <section id="skills" class="page-band split reverse">
+    <section id="skills" class="band split reverse">
       <div class="copy">
-        <span class="tag">Capabilities</span>
-        <h2>3D HUD &amp; Engineering Stack</h2>
+        <span class="tag">02 / Skills</span>
+        <h2>Holographic Stack</h2>
         <div class="chips">
           <span>HTML5 &amp; CSS3</span>
           <span>JavaScript ES6+</span>
-          <span>Three.js / WebGL</span>
+          <span>Three.js</span>
           <span>Python &amp; FastAPI</span>
           <span>Streamlit &amp; Flet</span>
-          <span>Pandas &amp; Plotly</span>
           <span>Git &amp; Render</span>
         </div>
       </div>
-      <div class="frame-3d tilt-card" data-tilt="12">
-        <img src="assets/skills-3d.png" alt="3D Holographic Skills Render" />
-        <div class="frame-badge">03 / SKILLS 3D</div>
+      <div class="rig-3d" data-rig="15">
+        <div class="rig-glow"></div>
+        <div class="rig-ring"></div>
+        <img src="assets/skills-3d.png" alt="3D Holographic Skills Render" class="rig-img" />
+        <div class="rig-hud">
+          <span>SKILLS • HUD</span>
+          <strong>WEBGL + API</strong>
+        </div>
       </div>
     </section>
 
     <!-- PROJECTS -->
-    <section id="projects" class="page-band">
+    <section id="projects" class="band">
       <div class="head">
-        <span class="tag">Selected Work</span>
-        <h2>Engineered Projects</h2>
+        <span class="tag">03 / Projects</span>
+        <h2>3D Project Rigs</h2>
       </div>
-      <div class="cards">
-        <article class="card tilt-card" data-tilt="8" data-title="Fraud Detection System" data-info="Transaction risk scoring & anomaly analysis with IEEE conference paper documentation.">
-          <img src="assets/projects-3d.png" alt="Fraud Detection 3D Render" />
-          <div class="card-body">
+      <div class="grid-3">
+        <article class="rig-card" data-rig="12" data-title="Fraud Detection System" data-info="Financial anomaly & risk scoring architecture with IEEE conference documentation.">
+          <div class="card-3d-wrap">
+            <img src="assets/projects-3d.png" alt="Fraud Detection 3D Render" />
+          </div>
+          <div class="card-info">
             <h3>Fraud Detection System</h3>
-            <p>FinTech risk intelligence &amp; IEEE paper.</p>
+            <p>FinTech risk telemetry &amp; IEEE paper.</p>
             <button class="inspect">Inspect Case →</button>
           </div>
         </article>
 
-        <article class="card tilt-card" data-tilt="8" data-title="BugBlitz" data-info="Full-stack code triage platform pairing FastAPI backend services with interactive UI.">
-          <img src="assets/about-3d.png" alt="BugBlitz 3D Render" />
-          <div class="card-body">
+        <article class="rig-card" data-rig="12" data-title="BugBlitz" data-info="Full-stack code analysis suite pairing FastAPI backend services with interactive UI.">
+          <div class="card-3d-wrap">
+            <img src="assets/about-3d.png" alt="BugBlitz 3D Render" />
+          </div>
+          <div class="card-info">
             <h3>BugBlitz</h3>
-            <p>FastAPI analysis &amp; live deployment.</p>
+            <p>FastAPI triage &amp; live deployment.</p>
             <button class="inspect">Inspect Case →</button>
           </div>
         </article>
 
-        <article class="card tilt-card" data-tilt="8" data-title="FocusGrid" data-info="Session pacing and productivity analytics using Flet, Streamlit, Pandas, and Plotly.">
-          <img src="assets/skills-3d.png" alt="FocusGrid 3D Render" />
-          <div class="card-body">
+        <article class="rig-card" data-rig="12" data-title="FocusGrid" data-info="Productivity & session analytics using Flet, Streamlit, Pandas, and Plotly.">
+          <div class="card-3d-wrap">
+            <img src="assets/skills-3d.png" alt="FocusGrid 3D Render" />
+          </div>
+          <div class="card-info">
             <h3>FocusGrid</h3>
-            <p>Interactive focus telemetry suite.</p>
+            <p>Live pacing charts &amp; focus HUD.</p>
             <button class="inspect">Inspect Case →</button>
           </div>
         </article>
@@ -119,21 +138,26 @@
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="page-band split">
+    <section id="contact" class="band split">
       <div class="copy">
-        <span class="tag">Contact</span>
-        <h2>Let’s build something iconic.</h2>
+        <span class="tag">04 / Contact</span>
+        <h2>Let’s ship something iconic.</h2>
         <form id="contactForm" class="form">
           <input type="text" id="cname" placeholder="Your Name" required />
           <input type="email" id="cemail" placeholder="Your Email" required />
-          <textarea id="cmsg" rows="3" placeholder="Tell me about your project or internship..." required></textarea>
-          <button type="submit" class="btn-primary">Send Message</button>
+          <textarea id="cmsg" rows="3" placeholder="Project or internship note..." required></textarea>
+          <button type="submit" class="btn-main">Send Message</button>
           <p id="cstatus" class="status"></p>
         </form>
       </div>
-      <div class="frame-3d tilt-card" data-tilt="10">
-        <img src="assets/projects-3d.png" alt="3D Contact Showcase Render" />
-        <div class="frame-badge">05 / CONTACT 3D</div>
+      <div class="rig-3d" data-rig="14">
+        <div class="rig-glow"></div>
+        <div class="rig-ring"></div>
+        <img src="assets/projects-3d.png" alt="3D Contact Showcase Render" class="rig-img" />
+        <div class="rig-hud">
+          <span>CONTACT • SIGNAL</span>
+          <strong>ONLINE</strong>
+        </div>
       </div>
     </section>
   </main>
