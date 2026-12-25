@@ -1,4 +1,3 @@
-// Three.js WebGL Backdrop + Rim Lights
 const canvas = document.getElementById('bg3d');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -69,7 +68,6 @@ window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-// Interactive 3D Rig Tilt + Depth Shift on Every Section & Card
 document.querySelectorAll('[data-rig]').forEach((el) => {
   const max = Number(el.dataset.rig || 12);
   el.addEventListener('pointermove', (e) => {
@@ -81,7 +79,6 @@ document.querySelectorAll('[data-rig]').forEach((el) => {
   el.addEventListener('pointerleave', () => { el.style.transform = ''; });
 });
 
-// Case Modal & Form
 const modal = document.getElementById('modal');
 document.querySelectorAll('.inspect').forEach((btn) => {
   btn.addEventListener('click', () => {

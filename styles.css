@@ -68,7 +68,6 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); margin-bottom: 0.9rem; }
 .btn-main { background: linear-gradient(120deg, var(--cyan), var(--violet)); color: #050814; }
 .btn-sub { background: var(--glass); color: var(--text); border: 1px solid var(--line); }
 
-/* Layered 3D Rig Stage */
 .rig-3d {
   position: relative;
   transform-style: preserve-3d;
