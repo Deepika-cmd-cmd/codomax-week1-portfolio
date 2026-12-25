@@ -144,7 +144,14 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); margin-bottom: 1rem; }
   border: 1px dashed rgba(255, 255, 255, 0.22);
   padding: 2rem;
 }
-.fallback-3d span { font-family: "Syne", sans-serif; font-size: 3.5rem; background: linear-gradient(90deg, var(--p2), var(--p1)); -webkit-background-clip: text; color: transparent; }
+.fallback-3d span {
+  font-family: "Syne", sans-serif;
+  font-size: 3.5rem;
+  background: linear-gradient(90deg, var(--p2), var(--p1));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 .fallback-3d small { color: var(--muted); margin-top: 0.4rem; }
 .fallback-3d.mini { min-height: 190px; }
 .fallback-3d.c1 { background: linear-gradient(135deg, rgba(255, 79, 216, 0.35), rgba(15, 19, 44, 0.9)); }
