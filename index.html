@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deepika S — 3D Studio Portfolio</title>
+  <title>Deepika S — 3D Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
@@ -23,141 +23,139 @@
   </header>
 
   <main>
-    <!-- HOME -->
+    <!-- HOME: 3D ROBOT ON RIGHT -->
     <section id="home" class="band hero">
       <div class="copy">
         <span class="tag">Codomax Digital Solutions • Module 1</span>
-        <h1>3D Renders, <span>Zero Flat Cards</span>.</h1>
+        <h1>Interactive <span>3D Robot</span> &amp; Systems.</h1>
         <p class="lead">
-          I’m <strong>Deepika S</strong> (B.E. CSE, Peri Institute of Technology). Built around
-          your 3D studio renders with layered depth, rim light, and WebGL motion.
+          I’m <strong>Deepika S</strong> (B.E. CSE, Peri Institute of Technology).
+          Move your cursor across the 3D robot rig, orbital skill core, and project modules.
         </p>
         <div class="actions">
-          <a href="#projects" class="btn-main">View 3D Projects</a>
-          <a href="#contact" class="btn-sub">Connect</a>
+          <a href="#projects" class="btn-main">Explore Projects</a>
+          <a href="#contact" class="btn-sub">Contact</a>
         </div>
       </div>
 
-      <div class="rig-3d" data-rig="16">
-        <div class="rig-glow"></div>
-        <div class="rig-ring"></div>
-        <img src="assets/about.jpeg" alt="3D Hero Character Render" class="rig-img" />
-        <div class="rig-hud">
-          <span>HOME • 3D RIG</span>
-          <strong>DEPTH 1.0</strong>
+      <div class="stage-box">
+        <canvas id="robotCanvas" aria-label="Interactive 3D Robot"></canvas>
+        <div class="stage-hud">
+          <span>HOME • 3D ROBOT</span>
+          <strong>HOVER / MOVE</strong>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT -->
+    <!-- ABOUT: 3:4 PORTRAIT ALIGNED -->
     <section id="about" class="band split">
-      <div class="rig-3d" data-rig="14">
-        <div class="rig-glow"></div>
-        <div class="rig-ring"></div>
-        <img src="assets/creator.jpeg" alt="3D Creator Workspace Render" class="rig-img" />
-        <div class="rig-hud">
-          <span>ABOUT • WORKSPACE</span>
-          <strong>CSE • IEEE</strong>
-        </div>
+      <div class="portrait-frame">
+        <img src="assets/about.jpeg" alt="Deepika S 3D Studio Portrait" />
+        <div class="frame-tag">ABOUT • PORTRAIT 3:4</div>
       </div>
       <div class="copy">
         <span class="tag">01 / About</span>
-        <h2>Full-stack craft with studio polish.</h2>
+        <h2>Engineering clarity with 3D depth.</h2>
         <p class="lead">
-          Python 3.11, FastAPI, Streamlit, Flet, Pandas, Plotly, and structured IEEE research
-          documentation—shipped with tactile motion.
+          Building full-stack Python applications (FastAPI, Streamlit, Flet), data workflows
+          (Pandas, Plotly), and IEEE research documentation with clean UI architecture.
         </p>
       </div>
     </section>
 
-    <!-- SKILLS -->
+    <!-- SKILLS: 3D ORBITAL SKILL CORE -->
     <section id="skills" class="band split reverse">
       <div class="copy">
         <span class="tag">02 / Skills</span>
-        <h2>Holographic Stack</h2>
+        <h2>3D Skill Core</h2>
+        <p class="lead">
+          Interactive Three.js core representing core engineering layers—move your cursor to
+          orbit the rings.
+        </p>
         <div class="chips">
-          <span>HTML5 &amp; CSS3</span>
-          <span>JavaScript ES6+</span>
-          <span>Three.js</span>
-          <span>Python &amp; FastAPI</span>
+          <span>Python 3.11</span>
+          <span>FastAPI</span>
           <span>Streamlit &amp; Flet</span>
+          <span>Three.js WebGL</span>
+          <span>Pandas &amp; Plotly</span>
           <span>Git &amp; Render</span>
         </div>
       </div>
-      <div class="rig-3d" data-rig="15">
-        <div class="rig-glow"></div>
-        <div class="rig-ring"></div>
-        <img src="assets/skills.jpeg" alt="3D Holographic Skills Render" class="rig-img" />
-        <div class="rig-hud">
-          <span>SKILLS • HUD</span>
+      <div class="stage-box">
+        <canvas id="skillsCanvas" aria-label="Interactive 3D Skills Core"></canvas>
+        <div class="stage-hud">
+          <span>SKILLS • 3D MATRIX</span>
           <strong>WEBGL + API</strong>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS -->
+    <!-- PROJECTS: 3D PROJECT RIGS + WORK.JPEG MODAL PREVIEW -->
     <section id="projects" class="band">
       <div class="head">
         <span class="tag">03 / Projects</span>
-        <h2>3D Project Rigs</h2>
+        <h2>3D Project Modules</h2>
       </div>
+
       <div class="grid-3">
-        <article class="rig-card" data-rig="12" data-title="Fraud Detection System" data-info="Financial anomaly & risk scoring architecture with IEEE conference documentation.">
-          <div class="card-3d-wrap">
-            <img src="assets/work.jpeg" alt="Fraud Detection 3D Render" />
+        <article class="project-card"
+          data-title="Fraud Detection System"
+          data-info="Financial anomaly & risk scoring architecture with IEEE conference documentation."
+          data-img="assets/work.jpeg">
+          <div class="project-canvas-wrap">
+            <canvas class="proj-canvas" data-theme="cyan"></canvas>
           </div>
-          <div class="card-info">
+          <div class="card-body">
             <h3>Fraud Detection System</h3>
             <p>FinTech risk telemetry &amp; IEEE paper.</p>
-            <button class="inspect">Inspect Case →</button>
+            <button class="inspect">Inspect + Preview →</button>
           </div>
         </article>
 
-        <article class="rig-card" data-rig="12" data-title="BugBlitz" data-info="Full-stack code analysis suite pairing FastAPI backend services with interactive UI.">
-          <div class="card-3d-wrap">
-            <img src="assets/robot.jpeg" alt="BugBlitz 3D Render" />
+        <article class="project-card"
+          data-title="BugBlitz"
+          data-info="Full-stack code analysis suite pairing a FastAPI backend with interactive diagnostics."
+          data-img="">
+          <div class="project-canvas-wrap">
+            <canvas class="proj-canvas" data-theme="violet"></canvas>
           </div>
-          <div class="card-info">
+          <div class="card-body">
             <h3>BugBlitz</h3>
             <p>FastAPI triage &amp; live deployment.</p>
-            <button class="inspect">Inspect Case →</button>
+            <button class="inspect">Inspect Module →</button>
           </div>
         </article>
 
-        <article class="rig-card" data-rig="12" data-title="FocusGrid" data-info="Productivity & session analytics using Flet, Streamlit, Pandas, and Plotly.">
-          <div class="card-3d-wrap">
-            <img src="assets/skills.jpeg" alt="FocusGrid 3D Render" />
+        <article class="project-card"
+          data-title="FocusGrid"
+          data-info="Productivity & session analytics using Flet, Streamlit, Pandas, and Plotly."
+          data-img="">
+          <div class="project-canvas-wrap">
+            <canvas class="proj-canvas" data-theme="pink"></canvas>
           </div>
-          <div class="card-info">
+          <div class="card-body">
             <h3>FocusGrid</h3>
             <p>Live pacing charts &amp; focus HUD.</p>
-            <button class="inspect">Inspect Case →</button>
+            <button class="inspect">Inspect Module →</button>
           </div>
         </article>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="band split">
-      <div class="copy">
+    <section id="contact" class="band">
+      <div class="contact-card">
         <span class="tag">04 / Contact</span>
-        <h2>Let’s ship something iconic.</h2>
+        <h2>Let’s build something sharp.</h2>
         <form id="contactForm" class="form">
-          <input type="text" id="cname" placeholder="Your Name" required />
-          <input type="email" id="cemail" placeholder="Your Email" required />
-          <textarea id="cmsg" rows="3" placeholder="Project or internship note..." required></textarea>
+          <div class="form-row">
+            <input type="text" id="cname" placeholder="Your Name" required />
+            <input type="email" id="cemail" placeholder="Your Email" required />
+          </div>
+          <textarea id="cmsg" rows="3" placeholder="Internship or project note..." required></textarea>
           <button type="submit" class="btn-main">Send Message</button>
           <p id="cstatus" class="status"></p>
         </form>
-      </div>
-      <div class="rig-3d" data-rig="14">
-        <div class="rig-glow"></div>
-        <div class="rig-ring"></div>
-        <img src="assets/robot.jpeg" alt="3D Contact Showcase Render" class="rig-img" />
-        <div class="rig-hud">
-          <span>CONTACT • SIGNAL</span>
-          <strong>ONLINE</strong>
-        </div>
       </div>
     </section>
   </main>
@@ -165,6 +163,7 @@
   <div class="modal" id="modal">
     <div class="modal-box">
       <button id="mClose" class="m-close">✕</button>
+      <img id="mImg" class="m-img" alt="Project preview" />
       <h3 id="mTitle"></h3>
       <p id="mInfo"></p>
     </div>
